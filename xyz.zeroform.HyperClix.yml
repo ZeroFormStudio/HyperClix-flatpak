@@ -67,7 +67,7 @@ modules:
         $PNPM --dir ui build
 
       # 2. Build sandbox-compatible binaries with isolated `--features flatpak`
-      - cargo --offline build --release --bin hyperclixd --bin hyperclix-ui --features flatpak
+      - cargo --offline build --release --ignore-rust-version --bin hyperclixd --bin hyperclix-ui --features flatpak
 
       # 3. Install binaries, desktop entry, AppStream metadata, icons, and licenses
       - install -Dm755 target/release/hyperclixd /app/bin/hyperclixd
