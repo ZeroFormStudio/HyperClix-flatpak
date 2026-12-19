@@ -28,7 +28,8 @@ jobs:
         run: |
           flatpak install --system --noninteractive --arch=${{ matrix.arch }} flathub \
             org.freedesktop.Sdk.Extension.rust-stable//25.08 \
-            org.freedesktop.Sdk.Extension.node24//25.08
+            org.freedesktop.Sdk.Extension.node24//25.08 \
+            org.freedesktop.Sdk.Extension.llvm20//25.08
 
       - name: Lint Flatpak manifest
         run: flatpak-builder-lint manifest xyz.zeroform.HyperClix.yml
