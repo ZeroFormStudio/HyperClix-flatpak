@@ -85,7 +85,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ZeroFormStudio/HyperClix.git
-        commit: 3fb5573240c4b510ef3c593d9f130e6d4edd63bd
+        tag: v0.2.2
+        commit: b3f20d018f449e81240fc8212acc310187a6dade
       - type: archive
         url: https://registry.npmjs.org/pnpm/-/pnpm-10.34.10.tgz
         sha512: d3f54fd81d194586d220d5aeb3989e627aa3cd0ad8a26162bae2a4a6e0a4178d5e99056d8d33f63034b0633da942c7f59f843baba3716a9837a826c9aaa01e4a
