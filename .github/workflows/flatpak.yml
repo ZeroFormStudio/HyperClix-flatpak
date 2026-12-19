@@ -19,7 +19,7 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
       - uses: actions/checkout@v7
@@ -27,9 +27,9 @@ jobs:
       - name: Install required SDK extensions
         run: |
           flatpak install --system --noninteractive --arch=${{ matrix.arch }} flathub \
-            org.freedesktop.Sdk.Extension.rust-stable//25.08 \
-            org.freedesktop.Sdk.Extension.node24//25.08 \
-            org.freedesktop.Sdk.Extension.llvm20//25.08
+            org.freedesktop.Sdk.Extension.rust-stable//26.08 \
+            org.freedesktop.Sdk.Extension.node24//26.08 \
+            org.freedesktop.Sdk.Extension.llvm22//26.08
 
       - name: Lint Flatpak manifest
         run: flatpak-builder-lint manifest xyz.zeroform.HyperClix.yml
@@ -39,8 +39,10 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
           bundle: hyperclix-${{ matrix.arch }}.flatpak
+          artifact-name: hyperclix-${{ matrix.arch }}.flatpak
           manifest-path: xyz.zeroform.HyperClix.yml
-          cache-key: flatpak-${{ matrix.arch }}-${{ hashFiles('xyz.zeroform.HyperClix.yml', 'cargo-sources.json', 'pnpm-sources.json') }}
+          mirror-screenshots-url: https://dl.flathub.org/media
+          cache-key: flatpak-gnome51-${{ matrix.arch }}-${{ hashFiles('xyz.zeroform.HyperClix.yml', 'cargo-sources.json', 'pnpm-sources.json') }}
 
       - name: Lint built OSTree repo
         run: flatpak-builder-lint repo repo
